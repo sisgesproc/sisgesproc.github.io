@@ -487,3 +487,31 @@ function lerArquivoBase64(arquivo, aoProgredir) {
 }
 function podeX(chave) { return !!(App.estado && App.estado.permissoes && App.estado.permissoes[chave]); }
 
+/** Celular: telas com o campo Pesquisar + outros filtros escondem os outros filtros; o botão +/− ao lado de Pesquisar mostra/oculta.
+ *  Telas com só o campo Pesquisar (ou sem ele) não são alteradas. No computador o botão fica oculto e tudo aparece como antes. */
+(function () {
+  function ajustar(f) {
+    const filhos = Array.prototype.filter.call(f.children, function (c) { return !c.classList.contains('filtro-alterna'); });
+    const busca = filhos.filter(function (c) { return c.classList.contains('campo') && c.querySelector('.busca-wrap'); })[0];
+    const campos = filhos.filter(function (c) { return c.classList.contains('campo'); });
+    let btn = f.querySelector(':scope > .filtro-alterna');
+    if (!busca || campos.length < 2) { // nada a recolher: desfaz o que houver
+      if (btn) btn.remove(); f.classList.remove('recolhivel', 'exp'); filhos.forEach(function (c) { c.classList.remove('filtro-extra'); }); return;
+    }
+    f.classList.add('recolhivel');
+    filhos.forEach(function (c) { if (c !== busca) { if (!c.classList.contains('filtro-extra')) c.classList.add('filtro-extra'); } else c.classList.remove('filtro-extra'); });
+    if (!btn) {
+      btn = h('button', { class: 'btn filtro-alterna', type: 'button', 'aria-label': 'Mostrar filtros', 'aria-expanded': 'false' }, '+');
+      btn.onclick = function () {
+        const aberto = f.classList.toggle('exp');
+        btn.textContent = aberto ? '−' : '+'; btn.setAttribute('aria-label', aberto ? 'Ocultar filtros' : 'Mostrar filtros'); btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      };
+    }
+    if (btn.previousElementSibling !== busca) busca.insertAdjacentElement('afterend', btn); // logo depois do campo Pesquisar
+  }
+  function varrer() { document.querySelectorAll('.filtros').forEach(ajustar); }
+  let agendado = false;
+  new MutationObserver(function () { if (agendado) return; agendado = true; requestAnimationFrame(function () { agendado = false; varrer(); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+})();
+
