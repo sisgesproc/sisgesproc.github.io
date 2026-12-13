@@ -320,14 +320,17 @@ body.com-licenca{padding-bottom:34px}.rodape-licenca[hidden]{display:none}
 }
 /* círculo de carregando: sem os três pontinhos no centro e com borda mais fina */
 .giro .pontos{display:none!important}
-/* filtros recolhíveis (celular) */
+/* filtros recolhíveis (computador e celular) */
 .filtro-alterna{display:none}
+.filtros.recolhivel{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.filtros.recolhivel>.campo:has(.busca-wrap){flex:1 1 380px;width:auto;min-width:0;max-width:420px}
+.filtros.recolhivel>.filtro-extra{display:none}
+.filtros.recolhivel.exp>.filtro-extra{display:block}
+.filtros.recolhivel>.filtro-alterna{align-self:flex-end}
+.filtros.recolhivel .filtro-alterna{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;font-size:26px;line-height:1;font-weight:400;border:1px solid var(--azul2);color:var(--azul2);background:#fff;border-radius:8px;cursor:pointer}
 @media (max-width:860px){
- .filtros.recolhivel{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px}
- .filtros.recolhivel>.campo:has(.busca-wrap){flex:1 1 0;width:auto;min-width:0}
- .filtros.recolhivel>.filtro-extra{display:none}
- .filtros.recolhivel.exp>.filtro-extra{display:block;flex:0 0 100%;width:100%}
+ .filtros.recolhivel>.campo:has(.busca-wrap){flex:1 1 0;max-width:none}
+ .filtros.recolhivel.exp>.filtro-extra{flex:0 0 100%;width:100%}
  .filtros.recolhivel>.filtro-extra.btn{align-self:flex-start;flex:0 0 auto;width:auto}
- .filtros.recolhivel .filtro-alterna{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;font-size:26px;line-height:1;font-weight:400;border:1px solid var(--azul2);color:var(--azul2);background:#fff;border-radius:8px;cursor:pointer}
 }
 
