@@ -487,8 +487,8 @@ function lerArquivoBase64(arquivo, aoProgredir) {
 }
 function podeX(chave) { return !!(App.estado && App.estado.permissoes && App.estado.permissoes[chave]); }
 
-/** Celular: telas com o campo Pesquisar + outros filtros escondem os outros filtros; o botão +/− ao lado de Pesquisar mostra/oculta.
- *  Telas com só o campo Pesquisar (ou sem ele) não são alteradas. No computador o botão fica oculto e tudo aparece como antes. */
+/** Telas com o campo Pesquisar + outros filtros escondem os outros filtros (computador e celular); o botão +/− ao lado de Pesquisar mostra/oculta.
+ *  Telas com só o campo Pesquisar (ou sem ele) não são alteradas. */
 (function () {
   function ajustar(f) {
     const filhos = Array.prototype.filter.call(f.children, function (c) { return !c.classList.contains('filtro-alterna'); });
@@ -508,6 +508,11 @@ function podeX(chave) { return !!(App.estado && App.estado.permissoes && App.est
       };
     }
     if (btn.previousElementSibling !== busca) busca.insertAdjacentElement('afterend', btn); // logo depois do campo Pesquisar
+    // o botão acompanha a altura do campo de busca da mesma linha
+    const caixa = busca.querySelector('.busca-wrap') || busca;
+    const igualar = function () { const a = caixa.getBoundingClientRect().height; if (a > 0) { btn.style.height = a + 'px'; btn.style.width = a + 'px'; btn.style.flexBasis = a + 'px'; } };
+    igualar();
+    if (!btn._ro && window.ResizeObserver) { btn._ro = new ResizeObserver(igualar); btn._ro.observe(caixa); }
   }
   function varrer() { document.querySelectorAll('.filtros').forEach(ajustar); }
   let agendado = false;
