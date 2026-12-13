@@ -323,7 +323,7 @@ body.com-licenca{padding-bottom:34px}.rodape-licenca[hidden]{display:none}
 /* filtros recolhíveis (computador e celular) */
 .filtro-alterna{display:none}
 .filtros.recolhivel{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px}
-.filtros.recolhivel>.campo:has(.busca-wrap){flex:1 1 380px;width:auto;min-width:0;max-width:420px}
+.filtros.recolhivel>.campo:has(.busca-wrap){flex:1 1 calc(100% - 56px);width:auto;min-width:0;max-width:none}
 .filtros.recolhivel>.filtro-extra{display:none}
 .filtros.recolhivel.exp>.filtro-extra{display:block}
 .filtros.recolhivel>.filtro-alterna{align-self:flex-end}
